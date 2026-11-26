@@ -1,0 +1,41 @@
+RESTAURANTE OAX - REPARACIÓN DE PEDIDOS Y NOTIFICACIONES
+==========================================================
+
+QUÉ OCURRIÓ
+La versión subida por el equipo agregó los patrones Observer y Builder/entrega.
+El repositorio consulta las tablas `notificaciones` y `entregas` incluso en
+pantallas de pedidos anteriores. Si la base aún es la V7 vieja, al consultar
+una tabla inexistente falla Pedidos recibidos, Cocina y Caja; el login sí puede
+seguir funcionando porque la tabla usuarios ya existe.
+
+OPCIÓN A - YA TIENES DATOS EN TU BASE (recomendada para tu computadora)
+1. Haz respaldo de la base restaurante_oax en phpMyAdmin (Exportar).
+2. No borres la base ni importes importarBase_y_roles.sql encima.
+3. Selecciona restaurante_oax en phpMyAdmin e importa:
+      sql/REPARAR_BD_EXISTENTE.sql
+4. Recarga Pedidos recibidos y Notificaciones.
+5. Si falla, ejecuta en la terminal desde el proyecto:
+      php tools/diagnosticar_bd.php
+   El programa indica tablas o columnas faltantes.
+
+OPCIÓN B - INSTALACIÓN NUEVA PARA EL EQUIPO
+1. Crear la instalación usando un servidor XAMPP con PHP y MySQL/MariaDB.
+2. Copiar esta carpeta a htdocs.
+3. Importar SOLO sql/importarBase_y_roles.sql en phpMyAdmin.
+   Este SQL YA incluye notificaciones y entregas.
+4. Abrir http://localhost/restaurante-oax-v7-entrega-main/
+5. Probar los usuarios de demostración definidos en el SQL.
+
+CONEXIÓN XAMPP
+Archivo: config/database.php
+Predeterminado: host=127.0.0.1, BD=restaurante_oax, usuario=root,
+contraseña vacía. Si el servidor usa otras credenciales, establecer
+OAX_DB_HOST/OAX_DB_NAME/OAX_DB_USER/OAX_DB_PASSWORD o ajustar esos valores.
+No pongas la contraseña en el SQL de la base.
+
+NOTAS
+- Los datos anteriores se conservan con la opción A.
+- Los contadores muestran «—» cuando la consulta falla; no significa 0.
+- En pagos con tarjeta no hay efectivo recibido ni cambio (No aplica).
+- No se pudo ejecutar una prueba con tu MariaDB real desde este entorno:
+  es necesario probar el acceso y las operaciones desde tu XAMPP.

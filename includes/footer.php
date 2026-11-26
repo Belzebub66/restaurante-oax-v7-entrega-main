@@ -1,0 +1,1 @@
+<footer class="pie"><div class="contenedor pie-fila"><span>✳ RESTAURANTE <b>OAX</b></span><span>Antojitos, tradición y sabor de Oaxaca</span><a href="index.php#menu">Volver al menú ↑</a></div></footer>
